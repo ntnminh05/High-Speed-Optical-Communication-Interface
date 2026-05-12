@@ -1,0 +1,49 @@
+{
+    "camera.resolution": "1920x1080",
+    "camera.fps": 30,
+    "lidar.port": "/dev/ttyUSB0",
+    "lidar.baud": 1000000,
+    "controller.uart.device": "/dev/ttyTHS1",
+    "controller.uart.baud": 115200,
+    
+
+    "processes": {
+        "camera": {
+            "policy": "SCHED_FIFO",
+            "priority": 80,
+            "cpu_affinity": [1]
+        },
+        "lidar": {
+            "policy": "SCHED_FIFO",
+            "priority": 90,
+            "cpu_affinity": [2]
+        },
+        "owc": {
+            "policy": "SCHED_FIFO",
+            "priority": 70,
+            "cpu_affinity": [3],
+            "dpdk_port_id": 0
+        },
+        "owc_tx": {
+            "policy": "SCHED_FIFO",
+            "priority": 75,
+            "cpu_affinity": [5]
+        },
+        "owc_rx": {
+            "policy": "SCHED_FIFO",
+            "priority": 65,
+            "cpu_affinity": [3]
+        },
+        "teensy_comms": {
+            "policy": "SCHED_OTHER",
+            "priority": 0,
+            "cpu_affinity": [0]
+        },
+        "supervisor": {
+            "policy": "SCHED_OTHER",
+            "priority": 0,
+            "cpu_affinity": [0]
+        }
+    }
+}
+

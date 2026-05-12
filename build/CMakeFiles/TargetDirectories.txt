@@ -1,0 +1,3 @@
+/home/vtec/uav_jetson/build/CMakeFiles/uav_jetson_runtime.dir
+/home/vtec/uav_jetson/build/CMakeFiles/edit_cache.dir
+/home/vtec/uav_jetson/build/CMakeFiles/rebuild_cache.dir
